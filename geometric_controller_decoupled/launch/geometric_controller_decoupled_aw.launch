@@ -1,0 +1,50 @@
+<launch>
+    <node
+        pkg="geometric_controller_decoupled"
+        exec="geometric_controller_decoupled_aw"
+        name="MotorControl_aw"
+        output="screen">
+        <param name="K_t_p" value="[13.0, 12.0, 18.0]"/> <!--5.0, 5.0, 15.0-->
+        <param name="K_t_i" value="[1.0, 1.25, 1.5]"/> <!--[0.5, 0.5, 1.5]-->
+        <param name="K_t_d" value="[4.5, 5.5, 6.0]"/> <!--[3.0, 3.0, 8.0]-->
+        
+        <param name="K_r_p" value="[2.0, 2.5, 1.0]"/> <!--[0.5, 0.5, 1.0]-->    
+        <param name="K_r_i" value="[0.20, 0.20, 0.2]"/> <!--[0.3, 0.3, 0.5]-->
+        <param name="K_r_d" value="[0.35, 0.35, 0.3]"/> <!--[0.3, 0.3, 0.5]-->
+        
+        <param name="m_b" value="3.30"/> <!--2.3643-->
+        <param name="J_bx" value="0.0350"/> <!--0.023847-->
+        <param name="J_by" value="0.0350"/> <!--0.023950-->
+        <param name="J_bz" value="0.0500"/> <!--0.044000-->
+        <param name="g" value="9.81"/>
+        
+        <param name="T_max" value="50.0"/> <!--34.0-->
+        <param name="Tau_max_x" value="5.0"/> <!--2.97-->
+        <param name="Tau_max_y" value="5.0"/> <!--2.97-->
+        <param name="Tau_max_z" value="0.5"/> <!--0.274-->
+
+        <param name="d" value="0.2"/> <!--0.174-->
+        <param name="c_tau_f" value="0.02"/> <!--0.016-->
+        <param name="W_diag" value="[1.0, 1.0, 0.6, 0.6, 1.0, 1.0, 1.0, 1.0, 0.6, 0.6, 1.0, 1.0]"/> <!--[1.0, 1.0, 0.6, 0.6, 1.0, 1.0, 1.0, 1.0, 0.6, 0.6, 1.0, 1.0]-->
+        <param name="t_max" value="15.0"/> <!--8.54858-->
+        
+        <param name="dz_takeoff" value="0.15"/>
+        <param name="dxy" value="0.1"/>
+        <param name="dz" value="0.1"/>
+        <param name="drot" value="5.0"/>
+        
+        <param name="n_wall" value="[-1.0, 0.0, 0.0]"/>
+
+        <!-- Anti-windup gating thresholds (hysteresis) -->
+        <!-- Position error norm thresholds [m] -->
+        <param name="aw_pos_freeze_on"  value="0.30"/>
+        <param name="aw_pos_freeze_off" value="0.15"/>
+
+        <!-- Rotation error norm thresholds [rad] (using ||e_R|| ) -->
+        <param name="aw_rot_freeze_on"  value="0.55"/>
+        <param name="aw_rot_freeze_off" value="0.35"/>
+
+
+        <!-- t_max = 8.54858 N, T_max = 34.19432 N, tau_max = 0.136777 N.m, Tau_max = [2.9749, 2.9749, 0.273554]-->
+    </node>
+</launch>
